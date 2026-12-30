@@ -685,6 +685,9 @@
 				case "reflections.update":
 					window.viewer.addReflectionsFromJSONMsgpack(payload["refl_msgpack"]);
 					break;
+				case "reflections.clear":
+					window.viewer.clearReflectionTable();
+					break;
 				case "reflections.update_calculated":
 					window.viewer.addCalculatedIntegratedReflectionsFromJSONMsgpack(payload["refl_msgpack"]);
 					break;
