@@ -679,6 +679,9 @@
 						window.viewer.addExperimentFromJSONString(exptJSON);
 					}
 					break;
+				case "experiment.set_crystals":
+					window.viewer.setCrystals(payload["crystals"]);
+					break;
 				case "experiment.clear":
 					window.viewer.clearExperiment();
 					break;

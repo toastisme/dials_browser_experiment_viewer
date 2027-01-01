@@ -1264,6 +1264,28 @@ export class ExperimentViewer {
   }
 
 
+  // Replaces the crystal models (e.g. scaled ones), keeping images, reflections and view
+  setCrystals = (crystals) => {
+    const parser = this.expt;
+    if (!this.hasExperiment() || !parser.exptJSON) { return; }
+    if (!Array.isArray(crystals) || parser.exptJSON["crystal"].length !== crystals.length) { return; }
+    parser.exptJSON["crystal"] = crystals;
+    const experiments = parser.experiments;
+    // getCrystalSummary reads the cached summaries while experiments are set
+    parser.experiments = undefined;
+    const summaries = [];
+    for (let i = 0; i < parser.numExperiments(); i++) {
+      summaries.push(parser.getCrystalSummary(i));
+    }
+    parser.experiments = experiments;
+    for (let i = 0; i < parser.numExperiments(); i++) {
+      if (!experiments[i]) { continue; }
+      experiments[i].crystalSummary = summaries[i];
+      experiments[i].crystal = parser.getCrystal(i);
+    }
+    parser.crystals = parser.getAllCrystals();
+  }
+
   showCloseExptButton() {
     this.closeExptButton.style.display = "inline";
     this.closeExptButton.innerHTML = "<b>" + this.expt.filename + ' <i class="fa fa-trash"></i>';
